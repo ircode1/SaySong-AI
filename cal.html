@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Calculator</h2>
+  <form method="post">
+    <div class="mb-3">
+      <label for="expression" class="form-label">Expression</label>
+      <input class="form-control" id="expression" name="expression" value="{{ expression }}" placeholder="e.g. 2+3*4 or math.sqrt(16)">
+      <div class="form-text">You can use math functions like sin, cos, sqrt (e.g. math.sqrt(16)).</div>
+    </div>
+    <button class="btn btn-primary" type="submit">Calculate</button>
+  </form>
+
+  {% if result is not none %}
+    <div class="mt-3 alert alert-info">Result: {{ result }}</div>
+  {% endif %}
+{% endblock %}

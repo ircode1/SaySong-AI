@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Number Tools</h2>
+  <form method="post" class="row gy-2 gx-3 align-items-center">
+    <div class="col-auto">
+      <input type="number" name="number" class="form-control" placeholder="Enter integer" value="{{ number if number is not none else '' }}">
+    </div>
+    <div class="col-auto">
+      <button name="action" value="prime" class="btn btn-primary">Check Prime</button>
+    </div>
+    <div class="col-auto">
+      <button name="action" value="factors" class="btn btn-secondary">Get Factors</button>
+    </div>
+  </form>
+
+  {% if prime_result is not none %}
+    <div class="mt-3 alert alert-info">Prime: {{ prime_result }}</div>
+  {% endif %}
+
+  {% if factor_list is not none %}
+    <div class="mt-3 alert alert-success">Factors: {{ factor_list }}</div>
+  {% endif %}
+{% endblock %}

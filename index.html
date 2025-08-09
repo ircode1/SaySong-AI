@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="jumbotron p-4 bg-light rounded">
+    <h1 class="display-5">Welcome to Math App</h1>
+    <p class="lead">Calculator, number tools, quizzes and plotting — a simple learning tool.</p>
+    <hr class="my-4">
+    <p>Choose a tool:</p>
+    <a class="btn btn-primary me-2" href="/calculator">Calculator</a>
+    <a class="btn btn-secondary me-2" href="/tools">Number Tools</a>
+    <a class="btn btn-success" href="/quiz">Quiz</a>
+
+    <hr>
+    <h5>Plotting</h5>
+    <form method="post" action="/plot" class="row g-2">
+      <div class="col-auto">
+        <select name="func" class="form-select">
+          <option value="sin">sin(x)</option>
+          <option value="cos">cos(x)</option>
+          <option value="square">x^2</option>
+          <option value="custom">Custom (use x, np functions)</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <input name="expr" class="form-control" placeholder="Custom expr (e.g. np.sin(x)*x)">
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-outline-primary" type="submit">Plot</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
